@@ -37,6 +37,7 @@ def FitGrid(grid:list, queue:list, shape_dictionary:dict, shape_codes:dict):
                             for solution in solutions:
                                 ret.append(solution)
                     else:
+                        print("Solução encontrada!")
                         ret.append(result)
     return ret
 
@@ -50,12 +51,14 @@ def SolveGrid(grid:list, shape_dictionary:dict, shapes:dict):
         cont +=1
         shape_codes[shape] = str(cont)
     
-    if sum(map(len,queue)) > sum(map(lambda a: a.count(" "), grid)):
-        print(f"Sem solução, mais quadrados do que espaços, tire peças.")
-        return
-    else:
-        queue.sort(key=len, reverse=True)
-        solutions = FitGrid(grid,queue,shape_dictionary,shape_codes)
+    #if sum(map(len,queue)) > sum(map(lambda a: a.count(" "), grid)):
+    #    print(sum(map(len,queue)))
+    #    print(sum(map(lambda a: a.count(" "), grid)))
+    #    print(f"Sem solução, mais quadrados do que espaços, tire peças.")
+    #    return
+    #else:
+    queue.sort(key=len, reverse=True)
+    solutions = FitGrid(grid,queue,shape_dictionary,shape_codes)
     if solutions == []:
         print("Sem solução encontrada pra todas as peças")
     else:
@@ -77,7 +80,12 @@ shapes = {'Triangle': [(0,0),(1,-1),(1,0)],
           'Wiggle4': [(0,0),(1,-1),(2,-1),(3,-2)],
           'Wiggle5': [(-1,0),(0,0),(1,-1),(2,-1),(3,-2)],
           'Square': [(0,0),(1,0),(1,1),(0,1)],
-          'Wing5': [(0,0),(-2,2),(-1,1),(1,0),(2,0)]}
+          'Wing5': [(0,0),(-2,2),(-1,1),(1,0),(2,0)],
+          "BWing5": [(0,0),(-1,1),(1,0),(2,0)],
+          "Gota":[(0,0),(0,1),(1,0),(2,0),(0,2),(2,1),(1,2)],
+          "LetraV":[(0,0),(0,1),(1,0),(2,0),(0,2)],
+          "Tridente":[(0,0),(0,-1),(0,1),(1,-1),(-1,0),(2,-2),(-2,0),(2,-3),(-2,-1)],
+          "YAberto":[(0,0),(-1,0),(+1,-1),(+1,0),(+2,0)]}
 
 
 for x in range(hex_size[0]):
@@ -86,7 +94,6 @@ for x in range(hex_size[0]):
             grid[y][x] = "V"
 
 
-for y in range(hex_size[1]):
-    print(grid[y])
+print("Começando, por favor espere")
 
-SolveGrid(grid,shapes,{'Wing5':2})
+SolveGrid(grid,shapes,{'Wing5':1,"Triangle":1,"Wiggle3":1,"BWing5":1,"Gota":1,"Tridente":1,"YAberto":1,"LetraV":1})
