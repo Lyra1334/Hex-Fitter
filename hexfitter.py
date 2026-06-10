@@ -1,5 +1,23 @@
 from math import ceil
 
+def straightenGrid(grid:list):
+    return [[grid[y+((7-x)//2)][x] for x in range(7)] for y in range(6)]
+
+def printGrid(grid:list):
+    grade = straightenGrid(grid)
+    for y in range(len(grade)*2+1):
+        for x in range(len(grade[0])):
+            yAtual = y//2
+            if x%2 == 1 and y%2 == 0:
+                yAtual = (y//2)-1
+            if yAtual < 0 or yAtual >= len(grade):
+                print("    ",end="")
+
+            else:
+                print(f"[{grade[yAtual][x]}{grade[yAtual][x]}]",end="")
+        print()
+
+
 def rotate_coord_hex(coords:tuple, n:int):
     n = n%6
     new = coords
@@ -38,6 +56,7 @@ def FitGrid(grid:list, queue:list, shape_dictionary:dict, shape_codes:dict):
                                 ret.append(solution)
                     else:
                         print("Solução encontrada!")
+                        printGrid(result)
                         ret.append(result)
     return ret
 
@@ -50,7 +69,9 @@ def SolveGrid(grid:list, shape_dictionary:dict, shapes:dict):
             queue.append(shape)
         cont +=1
         shape_codes[shape] = str(cont)
-    
+    print("Legenda:")
+    for chave in shape_codes.keys():
+        print(f"{shape_codes[chave]}: {chave}")
     #if sum(map(len,queue)) > sum(map(lambda a: a.count(" "), grid)):
     #    print(sum(map(len,queue)))
     #    print(sum(map(lambda a: a.count(" "), grid)))
@@ -62,13 +83,11 @@ def SolveGrid(grid:list, shape_dictionary:dict, shapes:dict):
     if solutions == []:
         print("Sem solução encontrada pra todas as peças")
     else:
-        print("Legenda")
         i = 0
         for solução in solutions:
             i +=1
             print(f"Solução num {i}")
-            for y in range(len(solução)):
-                print(solução[y])
+            printGrid(solução)
 
 
 hex_size = (7,9)
@@ -81,7 +100,7 @@ shapes = {'Triangle': [(0,0),(1,-1),(1,0)],
           'Wiggle5': [(-1,0),(0,0),(1,-1),(2,-1),(3,-2)],
           'Square': [(0,0),(1,0),(1,1),(0,1)],
           'Wing5': [(0,0),(-2,2),(-1,1),(1,0),(2,0)],
-          "BWing5": [(0,0),(-1,1),(1,0),(2,0)],
+          "BWing5": [(0,0),(-1,1),(1,0),(-2,2)],
           "Gota":[(0,0),(0,1),(1,0),(2,0),(0,2),(2,1),(1,2)],
           "LetraV":[(0,0),(0,1),(1,0),(2,0),(0,2)],
           "Tridente":[(0,0),(0,-1),(0,1),(1,-1),(-1,0),(2,-2),(-2,0),(2,-3),(-2,-1)],
@@ -97,3 +116,4 @@ for x in range(hex_size[0]):
 print("Começando, por favor espere")
 
 SolveGrid(grid,shapes,{'Wing5':1,"Triangle":1,"Wiggle3":1,"BWing5":1,"Gota":1,"Tridente":1,"YAberto":1,"LetraV":1})
+#SolveGrid(grid,shapes,{"BWing5":1})
